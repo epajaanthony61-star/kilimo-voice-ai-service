@@ -1,0 +1,40 @@
+```
+# Dependencies
+backend/venv/
+backend/__pycache__/
+frontend/venv/
+frontend/__pycache__/
+
+# Environment files
+backend/.env
+frontend/.env
+
+# Python
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+.venv/
+.env
+.env.local
+.env.*
+
+# Logs
+*.log
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+```
