@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ugandan Agricultural Assistant - Farming Help in Your Language</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌾 Ugandan Agricultural Assistant</h1>
+            <p class="subtitle">Farming advice in Luganda, Runyakitara, Acholi, and English</p>
+        </header>
+
+        <main>
+            <!-- Language Selection -->
+            <section class="language-section">
+                <label for="language-select">Select Language / Langa Y'oyagala:</label>
+                <select id="language-select">
+                    <option value="english">English</option>
+                    <option value="luganda">Luganda</option>
+                    <option value="runyakitara">Runyakitara</option>
+                    <option value="acholi">Acholi</option>
+                </select>
+            </section>
+
+            <!-- Query Input Section -->
+            <section class="input-section">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="text">📝 Text</button>
+                    <button class="tab-btn" data-tab="voice">🎤 Voice</button>
+                    <button class="tab-btn" data-tab="image">📷 Photo</button>
+                </div>
+
+                <!-- Text Input -->
+                <div id="text-tab" class="tab-content active">
+                    <textarea id="text-query" placeholder="Type your farming question here... e.g., When should I plant maize?"></textarea>
+                    <button id="submit-text-btn" class="primary-btn">Ask Question</button>
+                </div>
+
+                <!-- Voice Input -->
+                <div id="voice-tab" class="tab-content">
+                    <div class="voice-recorder">
+                        <button id="record-btn" class="record-btn">
+                            <span class="mic-icon">🎤</span>
+                            <span id="record-status">Tap to Record</span>
+                        </button>
+                        <p class="recording-timer" id="recording-timer">00:00</p>
+                        <audio id="audio-preview" controls style="display:none;"></audio>
+                    </div>
+                    <button id="submit-voice-btn" class="primary-btn" disabled>Send Voice Note</button>
+                </div>
+
+                <!-- Image Input -->
+                <div id="image-tab" class="tab-content">
+                    <div class="image-upload">
+                        <input type="file" id="image-input" accept="image/*" />
+                        <label for="image-input" class="upload-label">
+                            <span class="upload-icon">📷</span>
+                            <span>Upload Crop Photo</span>
+                        </label>
+                        <img id="image-preview" class="image-preview" style="display:none;" />
+                    </div>
+                    <button id="submit-image-btn" class="primary-btn" disabled>Analyze Crop</button>
+                </div>
+            </section>
+
+            <!-- Response Section -->
+            <section id="response-section" class="response-section" style="display:none;">
+                <h2>Response / Okuddamu</h2>
+                
+                <div class="loading" id="loading" style="display:none;">
+                    <div class="spinner"></div>
+                    <p>Processing your request...</p>
+                    <p class="loading-note">This may take a few moments</p>
+                </div>
+
+                <div id="response-content" style="display:none;">
+                    <div class="query-display">
+                        <strong>Your Question:</strong>
+                        <p id="user-query"></p>
+                    </div>
+
+                    <div class="response-text">
+                        <strong>Answer:</strong>
+                        <p id="assistant-response"></p>
+                    </div>
+
+                    <div class="audio-response">
+                        <strong>Listen to Response:</strong>
+                        <audio id="response-audio" controls></audio>
+                        <button id="play-audio-btn" class="secondary-btn">▶ Play Audio</button>
+                    </div>
+
+                    <button id="new-query-btn" class="secondary-btn">Ask Another Question</button>
+                </div>
+
+                <div id="error-message" class="error-message" style="display:none;"></div>
+            </section>
+
+            <!-- Quick Questions -->
+            <section class="quick-questions">
+                <h3>Common Questions / Ebibuuzo Ebijjulirwa</h3>
+                <div class="question-chips">
+                    <button class="chip" data-question="When is the best time to plant maize in Uganda?">🌽 Maize Planting Dates</button>
+                    <button class="chip" data-question="How do I treat coffee wilt disease?">☕ Coffee Wilt Treatment</button>
+                    <button class="chip" data-question="What are the signs of banana bacterial wilt?">🍌 Banana Disease</button>
+                    <button class="chip" data-question="How can I control fall armyworm in my maize garden?">🐛 Fall Armyworm Control</button>
+                    <button class="chip" data-question="What fertilizer should I use for beans?">🫘 Bean Fertilizer</button>
+                    <button class="chip" data-question="How do I store cassava for long periods?">🥔 Cassava Storage</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by AI • Supporting Ugandan Farmers</p>
+            <p class="disclaimer">Advice is AI-generated. Consult local agricultural officers for critical decisions.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
